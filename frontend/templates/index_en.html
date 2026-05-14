@@ -1,0 +1,166 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobWinner | Don't Let a Weak Resume Block Your Offer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=20260314-3">
+</head>
+<body>
+  <div class="ambient-lights" aria-hidden="true">
+    <span class="ambient-light light-a"></span>
+    <span class="ambient-light light-b"></span>
+    <span class="ambient-light light-c"></span>
+    <span class="ambient-light light-d"></span>
+  </div>
+
+  <main class="page-shell">
+    <header class="page-topbar" data-reveal>
+      <div class="logo-container" aria-label="JobWinner Logo">
+        <div class="logo-icon" aria-hidden="true">
+          <svg class="smile-svg" viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="1.5" fill="#FDFCF8" stroke="none"></circle>
+            <circle cx="15" cy="8" r="1.5" fill="#FDFCF8" stroke="none"></circle>
+            <path d="M8 14 Q12 18 16 14"></path>
+          </svg>
+        </div>
+        <div class="logo-text">JobWinner</div>
+      </div>
+
+      <div class="lang-toggle" role="group" aria-label="Page language">
+        <a href="/" class="lang-btn">中文</a>
+        <a href="/en" class="lang-btn is-active">EN</a>
+      </div>
+    </header>
+
+    <section class="hero" data-reveal>
+      <h1 class="hero-title-main">
+        <span>Don't let a mediocre resume</span>
+        <span>block your dream offer.</span>
+      </h1>
+      <h2 class="value-title">
+        <span class="value-brand">What JobWinner</span>
+        <span class="value-title-logo" aria-hidden="true">
+          <svg class="smile-svg" viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="1.5" fill="#FDFCF8" stroke="none"></circle>
+            <circle cx="15" cy="8" r="1.5" fill="#FDFCF8" stroke="none"></circle>
+            <path d="M8 14 Q12 18 16 14"></path>
+          </svg>
+        </span>
+        <span>Can Do for You</span>
+      </h2>
+      <div class="value-lines value-lines-highlight">
+        <p>“The role asks for LLM Agent experience, but I don't have it yet?”<br>— <strong>We generate:</strong> practical project directions and code-file plans* you can actually execute.</p>
+        <p>“How well does my resume fit, and how should I prepare for interviews?”<br>— <strong>We provide:</strong> an HR-style fit analysis and focused interview preparation suggestions.</p>
+        <p>“'Maintained daily data tasks' sounds too weak.”<br>— <strong>Rewrite into:</strong> “Led data-cleaning pipeline optimization and improved routine processing efficiency by 30%.”</p>
+      </div>
+      <p class="value-footnote">* Code-file generation is available to paid users only.</p>
+    </section>
+
+    <section class="glass-card generator-card" id="generatorCard" data-reveal>
+      <div class="card-grid">
+        <article class="step-panel glass-track">
+          <span class="step-tag">STEP 01</span>
+          <h2 class="card-title">Resume Input</h2>
+          <p class="card-desc">Upload PDF / DOCX, or directly describe your background in natural language.</p>
+
+          <div class="mode-switch" role="tablist" aria-label="Resume input mode">
+            <button id="resumeModeFileBtn" class="mode-btn is-active" type="button">Upload file</button>
+            <button id="resumeModeManualBtn" class="mode-btn" type="button">Write directly</button>
+          </div>
+
+          <div id="resumeFileMode">
+            <label class="input-area" id="resumeDropzone" for="resumeFileInput">
+              <input id="resumeFileInput" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+              <span class="drop-plus" aria-hidden="true">+</span>
+              <span>Drop file here, or click to upload</span>
+            </label>
+            <div class="file-pill" id="fileStatus">No file selected</div>
+          </div>
+
+          <div id="resumeManualMode" hidden>
+            <textarea id="resumeManualInput" class="resume-textarea" placeholder="For example: I graduated in 2022 with a CS degree, worked 2 years on backend APIs, handled payment integration and reliability improvements, and now target mid/senior backend roles...\n\nJust describe naturally; no form-style filling needed."></textarea>
+          </div>
+        </article>
+
+        <article class="step-panel glass-track">
+          <span class="step-tag">STEP 02</span>
+          <h2 class="card-title">Target Job Input</h2>
+          <p class="card-desc">Use this single box for job URL or full JD text input.</p>
+
+          <textarea id="jdInput" class="jd-textarea" placeholder="Paste job URL or full job description"></textarea>
+        </article>
+      </div>
+
+      <div class="cta-row cta-center">
+        <button class="btn-primary" id="generateBtn" type="button">Start Generation</button>
+        <p class="form-hint" id="formHint">Click start when ready. JobWinner handles the full pipeline automatically.</p>
+      </div>
+    </section>
+
+    <section class="workflow-zone" data-reveal>
+      <section class="glass-card progress-card" id="progressCard" hidden>
+        <button class="progress-bar-toggle" id="progressBarToggle" type="button" aria-expanded="true">
+          <div class="progress-title-wrap">
+            <p class="progress-kicker">WORKFLOW STATUS</p>
+            <h3 id="progressBarTitle">Generation Progress</h3>
+          </div>
+          <div class="progress-bar-right">
+            <span class="progress-mini-state" id="progressMiniState">Waiting</span>
+            <span class="progress-chevron" id="progressChevron">▾</span>
+          </div>
+        </button>
+
+        <div class="progress-body" id="progressBody">
+          <ul class="progress-list" id="progressList"></ul>
+          <p class="progress-tip" id="progressTip">Workflow is running. Please hold on.</p>
+        </div>
+      </section>
+
+      <section class="glass-card results" id="resultsSection" hidden>
+        <div class="results-head">
+          <h2>Result Overview</h2>
+        </div>
+
+        <article class="result-block">
+          <h3 id="scoreTitle">Fit Score Dials</h3>
+          <div class="score-grid" id="scoreGrid"></div>
+        </article>
+
+        <article class="result-block">
+          <h3>Role Conclusion</h3>
+          <p class="result-summary-text" id="gapSummaryOutput"></p>
+          <div class="tag-cloud" id="roleTagCloud"></div>
+        </article>
+
+        <article class="result-block">
+          <div class="result-row-head">
+            <h3>Core Matching Projects</h3>
+            <button id="generateCodeBtn" class="secondary-btn" type="button">Generate project code files</button>
+          </div>
+          <p class="muted-mini" id="codeGenHint">Notice: this account currently has no permission for automatic code-file generation.</p>
+          <div class="project-cards-grid" id="projectCardsGrid"></div>
+        </article>
+
+        <article class="result-block">
+          <div class="result-row-head">
+            <h3>Optimized Resume Preview</h3>
+            <button id="savePdfBtn" class="secondary-btn" type="button">Save as PDF</button>
+          </div>
+          <iframe id="finalResumeFrame" class="result-frame" title="Optimized Resume HTML Preview"></iframe>
+        </article>
+
+        <details class="report-detail">
+          <summary>View plain-text resume</summary>
+          <pre id="finalResumeText" class="result-pre"></pre>
+        </details>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/app.js?v=20260314-3"></script>
+</body>
+</html>

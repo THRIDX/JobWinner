@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Resume - Silicon Valley Standard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #e5e7eb;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            color: #000000;
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 模拟北美 Letter 标准纸张 */
+        .page {
+            width: 8.5in;
+            min-height: 11in;
+            padding: 1in; /* 北美极其严格的 1 英寸留白规矩 */
+            margin: 20px auto;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-size: 10pt; /* 英文简历黄金字号 */
+        }
+
+        /* 头部居中 */
+        header { text-align: center; margin-bottom: 18px; }
+        h1 { font-size: 24pt; font-weight: bold; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+        .contact { font-size: 9.5pt; color: #222; }
+
+        /* 模块标题：全大写、下划线贯穿 */
+        section { margin-bottom: 16px; }
+        h2 {
+            font-size: 11pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000000;
+            margin-bottom: 8px;
+            padding-bottom: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        /* 万能对齐 */
+        .flex-row { display: flex; justify-content: space-between; align-items: baseline; }
+        
+        .company { font-weight: bold; font-size: 10.5pt; }
+        .role { font-style: italic; font-size: 10pt; }
+        .date-loc { font-size: 10pt; text-align: right; }
+        
+        .entry { margin-bottom: 12px; }
+
+        /* 紧凑的无序列表 */
+        ul { margin-top: 4px; padding-left: 18px; }
+        li { margin-bottom: 4px; text-align: justify; }
+        
+        strong { font-weight: bold; }
+
+        /* 打印适配 */
+        @media print {
+            body { background-color: #ffffff; }
+            .page { width: 100%; height: auto; margin: 0; padding: 0; box-shadow: none; border: none; }
+            @page { size: letter portrait; margin: 1in; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1>SAN ZHANG</h1>
+            <div class="contact">
+                San Francisco, CA | (415) 555-0198 | zhangsan@email.com | github.com/zhangsan
+            </div>
+        </header>
+
+        <section>
+            <h2>Education</h2>
+            <div class="entry">
+                <div class="flex-row">
+                    <span class="company">University of Technology</span>
+                    <span class="date-loc">Beijing, China</span>
+                </div>
+                <div class="flex-row">
+                    <span class="role">Bachelor of Science in Computer Science</span>
+                    <span class="date-loc">Sep 2018 – Jun 2022</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Professional Experience</h2>
+            <div class="entry">
+                <div class="flex-row">
+                    <span class="company">Tech Solutions Inc.</span>
+                    <span class="date-loc">Beijing, China</span>
+                </div>
+                <div class="flex-row">
+                    <span class="role">Senior Software Engineer</span>
+                    <span class="date-loc">Jul 2022 – Present</span>
+                </div>
+                <ul>
+                    <li><strong>Architected</strong> a scalable microservices backend using Golang and gRPC, migrating away from a legacy monolithic system and reducing deployment time by 40%.</li>
+                    <li><strong>Optimized</strong> database query latency by implementing Redis caching layers and Bloom filters, resulting in a <strong>60% reduction</strong> in response time while sustaining 20,000+ QPS.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <div class="entry">
+                <div class="flex-row">
+                    <span class="company">High-Concurrency E-Commerce Engine</span>
+                    <span class="date-loc">Nov 2023</span>
+                </div>
+                <ul>
+                    <li><strong>Engineered</strong> a distributed order-processing system utilizing RabbitMQ for traffic peak shaving, successfully handling 100k+ concurrent requests.</li>
+                    <li><strong>Implemented</strong> thread-safe inventory deduction mechanisms via Redis Lua scripts, eliminating overselling risks entirely during extreme high-concurrency events.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Technical Skills</h2>
+            <div class="entry">
+                <div style="margin-bottom: 4px;"><strong>Languages:</strong> Golang, Python, Java, JavaScript, SQL</div>
+                <div><strong>Frameworks & Tools:</strong> Docker, Kubernetes, Redis, RabbitMQ, Git, AWS</div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

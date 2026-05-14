@@ -1,0 +1,166 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobWinner | 别让平庸简历拦截理想 Offer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=20260314-3">
+</head>
+<body>
+  <div class="ambient-lights" aria-hidden="true">
+    <span class="ambient-light light-a"></span>
+    <span class="ambient-light light-b"></span>
+    <span class="ambient-light light-c"></span>
+    <span class="ambient-light light-d"></span>
+  </div>
+
+  <main class="page-shell">
+    <header class="page-topbar" data-reveal>
+      <div class="logo-container" aria-label="JobWinner Logo">
+        <div class="logo-icon" aria-hidden="true">
+          <svg class="smile-svg" viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="1.5" fill="#FDFCF8" stroke="none"></circle>
+            <circle cx="15" cy="8" r="1.5" fill="#FDFCF8" stroke="none"></circle>
+            <path d="M8 14 Q12 18 16 14"></path>
+          </svg>
+        </div>
+        <div class="logo-text">JobWinner</div>
+      </div>
+
+      <div class="lang-toggle" role="group" aria-label="页面语言">
+        <a href="/" class="lang-btn is-active">中文</a>
+        <a href="/en" class="lang-btn">EN</a>
+      </div>
+    </header>
+
+    <section class="hero" data-reveal>
+      <h1 class="hero-title-main">
+        <span>别让平庸简历，</span>
+        <span>拦截你的理想 Offer。</span>
+      </h1>
+      <h2 class="value-title">
+        <span class="value-brand">JobWinner</span>
+        <span class="value-title-logo" aria-hidden="true">
+          <svg class="smile-svg" viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="1.5" fill="#FDFCF8" stroke="none"></circle>
+            <circle cx="15" cy="8" r="1.5" fill="#FDFCF8" stroke="none"></circle>
+            <path d="M8 14 Q12 18 16 14"></path>
+          </svg>
+        </span>
+        <span>能为你做什么</span>
+      </h2>
+      <div class="value-lines value-lines-highlight">
+        <p>“岗位写着要有 LLM Agent 开发经验，但我还没有？”<br>—— <strong>为你生成：</strong>一套真实可落地的实战项目思路与代码文件*。</p>
+        <p>“简历是否匹配，我该怎么准备面试？”<br>—— <strong>为你提炼：</strong>一份 HR 视角的匹配度评估与高频面试通关建议。</p>
+        <p>“只写‘负责日常数据维护’，说服力太弱。”<br>—— <strong>重写为：</strong>“主导数据清洗链路优化，将日常处理效率提升 30%。”</p>
+      </div>
+      <p class="value-footnote">* 代码文件生成功能仅对付费用户开放。</p>
+    </section>
+
+    <section class="glass-card generator-card" id="generatorCard" data-reveal>
+      <div class="card-grid">
+        <article class="step-panel glass-track">
+          <span class="step-tag">STEP 01</span>
+          <h2 class="card-title">简历输入</h2>
+          <p class="card-desc">上传 PDF / DOCX，或直接自然描述你的教育背景、经历和求职意向。</p>
+
+          <div class="mode-switch" role="tablist" aria-label="简历输入方式">
+            <button id="resumeModeFileBtn" class="mode-btn is-active" type="button">上传文件</button>
+            <button id="resumeModeManualBtn" class="mode-btn" type="button">直接输入</button>
+          </div>
+
+          <div id="resumeFileMode">
+            <label class="input-area" id="resumeDropzone" for="resumeFileInput">
+              <input id="resumeFileInput" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+              <span class="drop-plus" aria-hidden="true">+</span>
+              <span>拖拽文件到这里，或点击上传</span>
+            </label>
+            <div class="file-pill" id="fileStatus">尚未选择文件</div>
+          </div>
+
+          <div id="resumeManualMode" hidden>
+            <textarea id="resumeManualInput" class="resume-textarea" placeholder="例如：我 2022 年毕业于 XX 大学计算机专业，做过 2 年后端开发，负责过支付接口、数据分析看板、服务稳定性优化，当前希望应聘中高级后端岗位...\n\n自然描述即可，不需要按表格填写。"></textarea>
+          </div>
+        </article>
+
+        <article class="step-panel glass-track">
+          <span class="step-tag">STEP 02</span>
+          <h2 class="card-title">岗位输入</h2>
+          <p class="card-desc">在下方输入框直接粘贴岗位 URL 或完整 JD 文本。</p>
+
+          <textarea id="jdInput" class="jd-textarea" placeholder="粘贴岗位 URL 或完整 JD 文本"></textarea>
+        </article>
+      </div>
+
+      <div class="cta-row cta-center">
+        <button class="btn-primary" id="generateBtn" type="button">开始智能生成</button>
+        <p class="form-hint" id="formHint">准备好后点击开始，系统会自动执行全流程。</p>
+      </div>
+    </section>
+
+    <section class="workflow-zone" data-reveal>
+      <section class="glass-card progress-card" id="progressCard" hidden>
+        <button class="progress-bar-toggle" id="progressBarToggle" type="button" aria-expanded="true">
+          <div class="progress-title-wrap">
+            <p class="progress-kicker">WORKFLOW STATUS</p>
+            <h3 id="progressBarTitle">生成进度</h3>
+          </div>
+          <div class="progress-bar-right">
+            <span class="progress-mini-state" id="progressMiniState">等待中</span>
+            <span class="progress-chevron" id="progressChevron">▾</span>
+          </div>
+        </button>
+
+        <div class="progress-body" id="progressBody">
+          <ul class="progress-list" id="progressList"></ul>
+          <p class="progress-tip" id="progressTip">工作流执行中，请稍候。</p>
+        </div>
+      </section>
+
+      <section class="glass-card results" id="resultsSection" hidden>
+        <div class="results-head">
+          <h2>本轮优化结果</h2>
+        </div>
+
+        <article class="result-block">
+          <h3 id="scoreTitle">匹配度仪表</h3>
+          <div class="score-grid" id="scoreGrid"></div>
+        </article>
+
+        <article class="result-block">
+          <h3>岗位结论</h3>
+          <p class="result-summary-text" id="gapSummaryOutput"></p>
+          <div class="tag-cloud" id="roleTagCloud"></div>
+        </article>
+
+        <article class="result-block">
+          <div class="result-row-head">
+            <h3>核心匹配项目</h3>
+            <button id="generateCodeBtn" class="secondary-btn" type="button">生成项目代码文件</button>
+          </div>
+          <p class="muted-mini" id="codeGenHint">提示：当前账号暂无项目代码文件自动生成权限。</p>
+          <div class="project-cards-grid" id="projectCardsGrid"></div>
+        </article>
+
+        <article class="result-block">
+          <div class="result-row-head">
+            <h3>优化后简历预览</h3>
+            <button id="savePdfBtn" class="secondary-btn" type="button">另存为 PDF</button>
+          </div>
+          <iframe id="finalResumeFrame" class="result-frame" title="优化后简历 HTML 预览"></iframe>
+        </article>
+
+        <details class="report-detail">
+          <summary>查看文本版简历</summary>
+          <pre id="finalResumeText" class="result-pre"></pre>
+        </details>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/app.js?v=20260314-3"></script>
+</body>
+</html>

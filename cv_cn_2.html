@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高级紫 - 倾斜丝带版</title>
+    <style>
+        :root {
+            /* 主题紫（柔和莫兰迪紫） */
+            --theme-color: #9ba0c4;
+            /* 渐变深紫（用于斜块的质感） */
+            --theme-dark: #7a80ab;
+            --title-color: #ffffff;
+            --text-main: #4a4a4a; /* 正文淡化为深灰 */
+            --bg-light: #f5f6fa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #e2e2e2;
+            font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: 10.5pt;
+        }
+
+        /* 模拟 A4 纸 */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 12mm 15mm;
+            margin: 20px auto;
+            background: #ffffff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* 简历头部大标题 */
+        .resume-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--theme-color);
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+            margin-top: 5px;
+        }
+        .resume-header h1 { font-size: 26pt; color: var(--theme-dark); letter-spacing: 4px; font-weight: 500; }
+        .header-icons { color: var(--theme-color); font-size: 14pt; letter-spacing: 6px; }
+
+        /* ========================================= */
+        /* 核心绝活：倾斜的平行四边形标题设计 */
+        /* ========================================= */
+        section { margin-bottom: 16px; }
+        .section-title-wrap {
+            position: relative;
+            border-bottom: 1px solid #dcdce6; /* 贯穿全局的细线 */
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-end; /* 让下划线和标题底部对齐 */
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding: 3px 18px;
+            color: var(--title-color);
+            font-size: 12pt;
+            font-weight: bold;
+            letter-spacing: 2px;
+            z-index: 1; /* 保证文字在最上面 */
+            margin-left: 8px; /* 防止倾斜后超出左边界 */
+        }
+        /* 利用伪元素制作倾斜背景，不影响文字 */
+        .section-title::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, var(--theme-color), var(--theme-dark)); /* 高级渐变 */
+            transform: skewX(-18deg); /* 几何倾斜 18 度 */
+            z-index: -1;
+            border-radius: 3px;
+            box-shadow: 2px 2px 5px rgba(155, 160, 196, 0.3); /* 微微的投影 */
+        }
+
+        /* 万能水平对齐 */
+        .flex-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+        .bold-text { font-weight: bold; color: #222; font-size: 11pt; }
+
+        /* 基本信息网格 */
+        .basic-info-container { display: flex; justify-content: space-between; align-items: flex-start; }
+        .info-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; row-gap: 8px; font-size: 10.5pt; }
+        
+        .photo-box {
+            width: 25mm; height: 35mm; background-color: var(--bg-light); border: 1px solid #ddd;
+            margin-left: 20px; display: flex; align-items: center; justify-content: center; color: #aaa;
+        }
+
+        /* 列表排版 */
+        .details { margin-top: 4px; }
+        ul { padding-left: 18px; color: var(--text-main); }
+        li { margin-bottom: 4px; text-align: justify; }
+        strong { color: #2a2a2a; font-weight: 600; } /* 重点字变淡灰黑 */
+
+        /* 保证打印 PDF 时，背景色和倾斜模块绝对不丢失！ */
+        @media print {
+            body { background-color: #ffffff; }
+            .page { width: 100%; height: auto; margin: 0; padding: 12mm 15mm; box-shadow: none; }
+            * { -webkit-print-color-adjust: exact !important; color-adjust: exact !important; }
+            @page { size: A4 portrait; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="resume-header">
+            <h1>个人简历</h1>
+            <div class="header-icons">🎓💼🏆</div> 
+        </div>
+
+        <section>
+            <div class="section-title-wrap">
+                <div class="section-title">基本信息</div>
+            </div>
+            <div class="basic-info-container">
+                <div class="info-grid">
+                    <div>姓&emsp;&emsp;名：江若彤</div>
+                    <div>求职意向：前端开发工程师</div>
+                    <div>民&emsp;&emsp;族：汉 族</div>
+                    <div>出生年月：2005.06</div>
+                    <div>性&emsp;&emsp;别：女</div>
+                    <div>电子邮箱：jiang@163.com</div>
+                    <div>所在城市：浙江省杭州市</div>
+                    <div>联系方式：138-xxxx-7496</div>
+                </div>
+                <div class="photo-box">照片</div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-title-wrap">
+                <div class="section-title">教育背景</div>
+            </div>
+            <div class="flex-row">
+                <span class="bold-text">2022.09 - 2026.07</span>
+                <span class="bold-text" style="font-size: 11.5pt;">杭州某电子科技大学</span>
+                <span class="bold-text">计算机科学与技术 / 本科</span>
+            </div>
+            <div class="details">
+                <p><strong>成绩表现：</strong>GPA 3.8/4.0（专业前 10%），专业核心课程均分 92+；英语六级 535分。</p>
+                <p><strong>核心课程：</strong>Web前端开发（96分）、JavaScript高级（95分）、数据结构（93分）。</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-title-wrap">
+                <div class="section-title">实习经历</div>
+            </div>
+            <div style="margin-bottom: 12px;">
+                <div class="flex-row">
+                    <span class="bold-text">2023.03 - 2023.08</span>
+                    <span class="bold-text" style="font-size: 11.5pt;">杭州某互联网科技有限公司</span>
+                    <span class="bold-text">前端开发实习生</span>
+                </div>
+                <div class="details">
+                    <ul>
+                        <li><strong>页面开发与优化：</strong>基于 Vue3 开发课程详情页等 8 个核心模块，页面加载速度提升 30%。</li>
+                        <li><strong>交互功能实现：</strong>运用 JavaScript 响应式原理，完成课程播放进度记忆等 15 个交互功能。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

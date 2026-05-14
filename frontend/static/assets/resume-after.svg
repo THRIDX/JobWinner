@@ -1,0 +1,36 @@
+﻿<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="card" x1="190" y1="80" x2="1100" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAFBFD"/>
+      <stop offset="1" stop-color="#F2F5FA"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="225" y1="120" x2="1048" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D6C49B"/>
+      <stop offset="1" stop-color="#BBA273"/>
+    </linearGradient>
+    <linearGradient id="line" x1="230" y1="260" x2="1010" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8F9BAC"/>
+      <stop offset="1" stop-color="#A5AFBD" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" rx="28" fill="#0C0E12"/>
+  <rect x="180" y="68" width="920" height="584" rx="22" fill="url(#card)"/>
+  <rect x="225" y="118" width="823" height="3" rx="1.5" fill="url(#gold)"/>
+  <rect x="230" y="132" width="360" height="32" rx="10" fill="#111827"/>
+  <rect x="230" y="182" width="700" height="12" rx="6" fill="#778295" fill-opacity="0.85"/>
+  <rect x="230" y="206" width="520" height="12" rx="6" fill="#778295" fill-opacity="0.75"/>
+
+  <rect x="230" y="252" width="180" height="20" rx="8" fill="#111827" fill-opacity="0.9"/>
+  <rect x="230" y="286" width="790" height="11" rx="5.5" fill="url(#line)"/>
+  <rect x="230" y="310" width="780" height="11" rx="5.5" fill="url(#line)"/>
+  <rect x="230" y="334" width="760" height="11" rx="5.5" fill="url(#line)"/>
+
+  <rect x="230" y="386" width="210" height="20" rx="8" fill="#111827" fill-opacity="0.9"/>
+  <rect x="230" y="420" width="790" height="11" rx="5.5" fill="url(#line)"/>
+  <rect x="230" y="444" width="760" height="11" rx="5.5" fill="url(#line)"/>
+  <rect x="230" y="468" width="730" height="11" rx="5.5" fill="url(#line)"/>
+
+  <rect x="230" y="520" width="260" height="20" rx="8" fill="#111827" fill-opacity="0.9"/>
+  <rect x="230" y="554" width="790" height="11" rx="5.5" fill="url(#line)"/>
+  <rect x="230" y="578" width="760" height="11" rx="5.5" fill="url(#line)"/>
+</svg>

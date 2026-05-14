@@ -1,0 +1,750 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobWinner 商业计划书（专业版）</title>
+  <style>
+    :root {
+      --bg: #f6f3ef;
+      --paper: #ffffff;
+      --text: #2f2a26;
+      --muted: #6f655e;
+      --brand: #4a3c31;
+      --brand-soft: #a06f50;
+      --accent: #d96c4a;
+      --line: #ded6cf;
+      --ok: #537d64;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      background: rgba(246, 243, 239, 0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e8dfd7;
+    }
+
+    .btn {
+      border: 1px solid #ccb9aa;
+      background: #fff;
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .book {
+      width: min(230mm, 100%);
+      margin: 20px auto 48px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid #dfd8d0;
+      box-shadow: 0 16px 40px rgba(65, 54, 46, 0.12);
+      position: relative;
+      overflow: hidden;
+      padding: 20mm 16mm 16mm;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .page-no {
+      position: absolute;
+      right: 14mm;
+      bottom: 9mm;
+      font-size: 11px;
+      color: #8f837a;
+    }
+
+    .cover {
+      padding: 0;
+      color: #fff;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.18) 0, rgba(255, 255, 255, 0) 26%),
+        radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.14) 0, rgba(255, 255, 255, 0) 30%),
+        linear-gradient(140deg, #5f4534 0%, #9a6a4b 42%, #d08a5e 100%);
+    }
+
+    .cover-main {
+      height: 100%;
+      min-height: 297mm;
+      padding: 24mm 18mm 18mm;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .cover-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: -0.3px;
+    }
+
+    .cover-brand .mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .cover-title h1 {
+      margin: 18mm 0 10mm;
+      font-size: 46px;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      font-weight: 800;
+    }
+
+    .cover-title h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    .cover-meta {
+      border-top: 1px solid rgba(255, 255, 255, 0.45);
+      padding-top: 10mm;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .cover-meta b {
+      display: block;
+      font-size: 12px;
+      opacity: 0.85;
+      margin-bottom: 2px;
+      font-weight: 600;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .sec-head {
+      margin-bottom: 10px;
+      border-bottom: 2px solid #ece5de;
+      padding-bottom: 8px;
+    }
+
+    .sec-head h1,
+    .sec-head h2 {
+      margin: 0;
+      color: var(--brand);
+      letter-spacing: -0.3px;
+    }
+
+    .sec-head h1 {
+      font-size: 30px;
+    }
+
+    .sec-head h2 {
+      font-size: 24px;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: #736860;
+      font-size: 13px;
+    }
+
+    .toc {
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .toc-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 10px 12px;
+      border-top: 1px solid #eee7e0;
+      font-size: 14px;
+    }
+
+    .toc-row:first-child {
+      border-top: 0;
+    }
+
+    .toc-row b {
+      color: var(--brand);
+    }
+
+    .statement {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #f9f5f1;
+      border: 1px solid #eadfd6;
+      border-radius: 10px;
+      color: #6e625a;
+      font-size: 12px;
+    }
+
+    .kpi-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kpi {
+      border: 1px solid #dfd5cc;
+      border-radius: 10px;
+      padding: 10px;
+      background: #fff;
+    }
+
+    .kpi b {
+      display: block;
+      color: var(--brand);
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.2px;
+    }
+
+    .kpi span {
+      font-size: 12px;
+      color: #7b7068;
+    }
+
+    .cols-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fff;
+    }
+
+    .box h3 {
+      margin: 0 0 8px;
+      color: var(--brand);
+      font-size: 16px;
+    }
+
+    .box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+    }
+
+    .box li {
+      margin: 5px 0;
+    }
+
+    .hl {
+      color: var(--brand-soft);
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .flow {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+
+    th,
+    td {
+      border: 1px solid #dfd6ce;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f7f2ed;
+      color: #5b4c41;
+      font-weight: 700;
+    }
+
+    .phase {
+      margin-top: 10px;
+      border-left: 3px solid #ceb9a8;
+      padding-left: 10px;
+    }
+
+    .phase div {
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .mini {
+      font-size: 12px;
+      color: #857972;
+    }
+
+    .ending {
+      margin-top: 14px;
+      border: 1px solid #dfd5cb;
+      border-radius: 10px;
+      padding: 12px;
+      background: #fbf8f5;
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .book {
+        width: 100%;
+      }
+
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+      }
+
+      .cover-main {
+        min-height: auto;
+        padding: 24px 18px;
+      }
+
+      .kpi-grid,
+      .cols-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .page-no {
+        display: none;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      .screen-toolbar {
+        display: none;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .book {
+        margin: 0;
+        width: auto;
+        gap: 0;
+      }
+
+      .sheet {
+        box-shadow: none;
+        border: 0;
+        width: 210mm;
+        min-height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-toolbar">
+    <button class="btn" onclick="window.print()">打印 / 导出 PDF</button>
+  </div>
+
+  <main class="book">
+    <section class="sheet cover">
+      <div class="cover-main">
+        <div>
+          <div class="cover-brand"><span class="mark">◡</span>JobWinner</div>
+          <div class="cover-badge">SE 超级创业者创新大赛 · 申报材料</div>
+          <div class="cover-title">
+            <h1>商业计划书</h1>
+            <h2>从“简历优化”到“职业成长引擎”的 AI Agent 产品</h2>
+          </div>
+        </div>
+
+        <div></div>
+
+        <div class="cover-meta">
+          <div>
+            <b>项目名称</b>
+            JobWinner
+          </div>
+          <div>
+            <b>申报赛道</b>
+            数字文娱（职业成长内容化方向）
+          </div>
+          <div>
+            <b>申报主体</b>
+            温宁人工智能工作室（Wining）
+          </div>
+          <div>
+            <b>负责人</b>
+            张益宁
+          </div>
+          <div>
+            <b>版本</b>
+            V1.0 / 2026年3月
+          </div>
+          <div>
+            <b>文档属性</b>
+            比赛申报正式版
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet">
+      <div class="sec-head">
+        <h1>目录与摘要</h1>
+        <p class="subtitle">Table of Contents & Executive Snapshot</p>
+      </div>
+
+      <div class="toc">
+        <div class="toc-row"><b>01 项目概述与赛事匹配</b><span>P3</span></div>
+        <div class="toc-row"><b>02 痛点洞察与市场机会</b><span>P3-P4</span></div>
+        <div class="toc-row"><b>03 解决方案与 Agent 工作流</b><span>P4-P5</span></div>
+        <div class="toc-row"><b>04 产品形态与功能矩阵</b><span>P5</span></div>
+        <div class="toc-row"><b>05 商业模式与增长策略</b><span>P6</span></div>
+        <div class="toc-row"><b>06 预期成效与里程碑</b><span>P6-P7</span></div>
+        <div class="toc-row"><b>07 风险控制与组织计划</b><span>P7</span></div>
+      </div>
+
+      <h2 style="margin:14px 0 8px;color:var(--brand);font-size:22px;">执行摘要</h2>
+      <p class="muted">
+        JobWinner 是一款面向求职与职场成长场景的 AI Agent 产品。项目以“岗位匹配度提升”为起点，
+        通过多 Agent 工作流完成能力差距识别、核心项目补强、简历结构化重写与投递导出。
+        中长期目标是将产品从一次性求职工具，升级为“职业成长内容化平台”，在数字文娱赛道实现可持续增长。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi"><b>4</b><span>核心 Agent 阶段</span></div>
+        <div class="kpi"><b>3</b><span>关键输出：评分/项目/简历</span></div>
+        <div class="kpi"><b>2</b><span>商业路径：To C + To B</span></div>
+        <div class="kpi"><b>1</b><span>目标：职业成长引擎</span></div>
+      </div>
+
+      <div class="statement">
+        说明：本计划书按照“痛点洞察—解决方案—预期成效”逻辑展开，兼顾大赛评审常见关注点：
+        创新性、可行性、商业化与社会价值。
+      </div>
+      <div class="page-no">2</div>
+    </section>
+
+    <section class="sheet">
+      <div class="sec-head">
+        <h2>01 项目概述与赛事匹配</h2>
+      </div>
+
+      <div class="cols-2">
+        <div class="box">
+          <h3>项目起点</h3>
+          <p class="muted" style="margin:0;">
+            在真实求职过程中，用户最难的不是“写一份简历”，而是“持续把能力与岗位要求对齐”。
+            JobWinner 因此建立了从差距识别到能力补强再到表达重写的闭环。
+          </p>
+        </div>
+        <div class="box">
+          <h3>赛事匹配逻辑</h3>
+          <ul>
+            <li>技术创新：多 Agent 协同的可解释工作流。</li>
+            <li>商业价值：可订阅、可复购、可机构化输出。</li>
+            <li>社会价值：提升个体就业质量与成长效率。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin:12px 0 8px;color:var(--brand);">赛道选择：数字文娱（职业成长内容化）</h3>
+      <p class="muted">
+        JobWinner 的下一阶段不止是求职文本优化，而是将成长过程产品化：
+        用户围绕岗位目标持续完成任务、获得反馈、沉淀作品集并形成可传播内容。
+        这种“AI 生成 + 成长互动 + 内容沉淀”的模式，与数字文娱赛道中的 AIGC 内容生产和互动体验高度契合。
+      </p>
+
+      <h3 style="margin:12px 0 8px;color:var(--brand);">申报主体简述</h3>
+      <p class="muted">
+        项目由温宁人工智能工作室（Wining）推进，负责人张益宁。
+        团队策略采用“轻组织 + 快迭代”，确保产品验证与商业验证同步推进。
+      </p>
+      <div class="page-no">3</div>
+    </section>
+
+    <section class="sheet">
+      <div class="sec-head">
+        <h2>02 痛点洞察与市场机会</h2>
+      </div>
+
+      <div class="cols-2">
+        <div class="box">
+          <h3>用户痛点（C 端）</h3>
+          <ul>
+            <li><span class="hl">痛点A：</span>不知道简历应如何针对 JD 调整。</li>
+            <li><span class="hl">痛点B：</span>会做事但不会写，技术价值无法被识别。</li>
+            <li><span class="hl">痛点C：</span>能力缺口明确，但缺少可执行补强路径。</li>
+            <li><span class="hl">痛点D：</span>优化一次即结束，缺乏持续成长工具。</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>组织痛点（B 端）</h3>
+          <ul>
+            <li>就业辅导高度依赖人工，规模化难。</li>
+            <li>课程成果与岗位能力映射弱。</li>
+            <li>缺少标准化、可复盘的能力评估体系。</li>
+            <li>转化环节缺乏可量化诊断工具。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box" style="margin-top:12px;">
+        <h3>市场机会结论</h3>
+        <p class="muted" style="margin:0;">
+          现有产品多数解决“写得快”，而非“写得准且持续提升”。
+          JobWinner 的差异化机会在于：从一次性文案工具升级为可持续职业成长系统，
+          通过高频复用场景建立长期价值与商业护城河。
+        </p>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>机会维度</th><th>现状</th><th>JobWinner切入点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>求职效率</td><td>大量时间消耗在反复改稿</td><td>自动差距识别 + 一键生成结构化结果</td></tr>
+          <tr><td>能力补强</td><td>缺少可落地训练方案</td><td>输出核心匹配项目（技术细节导向）</td></tr>
+          <tr><td>职业成长</td><td>缺少周期化成长工具</td><td>从简历优化延展到成长任务体系</td></tr>
+        </tbody>
+      </table>
+      <div class="page-no">4</div>
+    </section>
+
+    <section class="sheet">
+      <div class="sec-head">
+        <h2>03 解决方案与 Agent 工作流</h2>
+      </div>
+
+      <p class="muted" style="margin:0;">
+        核心方案是将“岗位要求—个人能力—补强路径—表达输出”串成闭环：
+        先诊断，再补强，后重写，最终导出可投递成果。
+      </p>
+
+      <div class="flow">
+        <svg width="100%" height="360" viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#8b7666" />
+            </marker>
+          </defs>
+
+          <rect x="10" y="10" width="980" height="340" rx="14" fill="#fff" stroke="#ddd2c9" />
+
+          <rect x="34" y="66" width="164" height="74" rx="10" fill="#f9f2ec" stroke="#d7c8bc" />
+          <text x="48" y="92" font-size="14" font-weight="700" fill="#4a3c31">输入层</text>
+          <text x="48" y="115" font-size="12" fill="#655953">履历 + JD 文本</text>
+
+          <rect x="228" y="38" width="164" height="74" rx="10" fill="#f9f2ec" stroke="#d7c8bc" />
+          <text x="242" y="64" font-size="14" font-weight="700" fill="#4a3c31">Gap Agent</text>
+          <text x="242" y="87" font-size="12" fill="#655953">差距诊断 / 匹配评分</text>
+
+          <rect x="228" y="152" width="164" height="74" rx="10" fill="#f9f2ec" stroke="#d7c8bc" />
+          <text x="242" y="178" font-size="14" font-weight="700" fill="#4a3c31">Pro Agent</text>
+          <text x="242" y="201" font-size="12" fill="#655953">核心匹配项目设计</text>
+
+          <rect x="422" y="95" width="164" height="74" rx="10" fill="#f9f2ec" stroke="#d7c8bc" />
+          <text x="436" y="121" font-size="14" font-weight="700" fill="#4a3c31">Repo Agent</text>
+          <text x="436" y="144" font-size="12" fill="#655953">项目叙事化素材</text>
+
+          <rect x="616" y="95" width="180" height="74" rx="10" fill="#f9f2ec" stroke="#d7c8bc" />
+          <text x="630" y="121" font-size="14" font-weight="700" fill="#4a3c31">Writing Agent</text>
+          <text x="630" y="144" font-size="12" fill="#655953">保留原框架 + 插入新增项目</text>
+
+          <rect x="828" y="95" width="138" height="74" rx="10" fill="#f9f2ec" stroke="#d7c8bc" />
+          <text x="842" y="121" font-size="14" font-weight="700" fill="#4a3c31">输出层</text>
+          <text x="842" y="144" font-size="12" fill="#655953">评分/项目/简历</text>
+
+          <line x1="198" y1="98" x2="228" y2="75" stroke="#8b7666" stroke-width="2" marker-end="url(#arr)" />
+          <line x1="198" y1="106" x2="228" y2="188" stroke="#8b7666" stroke-width="2" marker-end="url(#arr)" />
+          <line x1="392" y1="188" x2="422" y2="132" stroke="#8b7666" stroke-width="2" marker-end="url(#arr)" />
+          <line x1="586" y1="132" x2="616" y2="132" stroke="#8b7666" stroke-width="2" marker-end="url(#arr)" />
+          <line x1="796" y1="132" x2="828" y2="132" stroke="#8b7666" stroke-width="2" marker-end="url(#arr)" />
+        </svg>
+      </div>
+
+      <h3 style="margin:12px 0 8px;color:var(--brand);">方案亮点</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13px;">
+        <li>从“生成文案”升级到“可执行成长建议”。</li>
+        <li>项目卡片优先展示技术细节、工具链与实现路径，提升可信度。</li>
+        <li>重写策略保守：保留原简历大框架，不轻易合并原有项目。</li>
+      </ul>
+      <div class="page-no">5</div>
+    </section>
+
+    <section class="sheet">
+      <div class="sec-head">
+        <h2>04 商业模式、增长与竞争策略</h2>
+      </div>
+
+      <div class="cols-2">
+        <div class="box">
+          <h3>To C（个人用户）</h3>
+          <ul>
+            <li>免费层：基础匹配评估、基础简历优化。</li>
+            <li>专业层：深度项目补强、版本对比、面试建议。</li>
+            <li>成长层：月度成长计划、周期化能力复盘。</li>
+          </ul>
+
+          <h3 style="margin-top:10px;">To B（机构合作）</h3>
+          <ul>
+            <li>高校就业中心：批量画像评估与就业辅导数字化。</li>
+            <li>培训机构：课程成果到岗位能力映射。</li>
+            <li>人才服务方：候选人预筛与报告输出工具。</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>增长策略（GTM）</h3>
+          <ul>
+            <li>第一阶段：以真实求职场景建立口碑样本。</li>
+            <li>第二阶段：引入“成长任务”提高复访率。</li>
+            <li>第三阶段：机构合作沉淀可规模化收入。</li>
+          </ul>
+
+          <h3 style="margin-top:10px;">核心竞争优势</h3>
+          <ul>
+            <li>工作流可解释（用户知道系统在做什么）。</li>
+            <li>输出可执行（不是泛泛建议）。</li>
+            <li>结果可信（强调技术细节与保守重写）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>维度</th><th>传统简历工具</th><th>通用 AI 聊天</th><th>JobWinner</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>岗位匹配诊断</td><td>弱</td><td>中</td><td><span class="ok">强（结构化评分）</span></td></tr>
+          <tr><td>补强项目方案</td><td>弱</td><td>中</td><td><span class="ok">强（技术细节导向）</span></td></tr>
+          <tr><td>可持续成长机制</td><td>弱</td><td>弱</td><td><span class="ok">中到强（迭代中）</span></td></tr>
+          <tr><td>交付一致性</td><td>中</td><td>不稳定</td><td><span class="ok">高（流程约束）</span></td></tr>
+        </tbody>
+      </table>
+      <div class="page-no">6</div>
+    </section>
+
+    <section class="sheet">
+      <div class="sec-head">
+        <h2>05 预期成效、里程碑与风险控制</h2>
+      </div>
+
+      <h3 style="margin:0 0 8px;color:var(--brand);font-size:18px;">预期成效（阶段性）</h3>
+      <div class="kpi-grid">
+        <div class="kpi"><b>≥65%</b><span>单次优化完整流程完成率</span></div>
+        <div class="kpi"><b>≥95%</b><span>结构化结果成功返回率</span></div>
+        <div class="kpi"><b>↑</b><span>用户对“可执行建议”的满意度</span></div>
+        <div class="kpi"><b>↑</b><span>复访率与订阅转化率</span></div>
+      </div>
+
+      <h3 style="margin:12px 0 8px;color:var(--brand);font-size:18px;">实施里程碑</h3>
+      <div class="phase">
+        <div><b>M1（0-3个月）</b>：核心链路稳定、错误恢复完善、关键指标可观测。</div>
+        <div><b>M2（3-6个月）</b>：成长任务体系上线，增强复访与留存。</div>
+        <div><b>M3（6-12个月）</b>：完成机构试点合作，形成标准化交付模板。</div>
+        <div><b>M4（12个月+）</b>：职业成长内容化平台成型，强化数字文娱属性。</div>
+      </div>
+
+      <h3 style="margin:12px 0 8px;color:var(--brand);font-size:18px;">风险与应对</h3>
+      <table>
+        <thead>
+          <tr><th>风险</th><th>表现</th><th>应对</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>模型波动</td><td>结构化字段缺失</td><td>格式约束 + 解析兜底 + 自动重试</td></tr>
+          <tr><td>结果可信度</td><td>描述过度夸张</td><td>Prompt 严格限制 + 前端技术细节优先展示</td></tr>
+          <tr><td>数据安全</td><td>履历信息敏感</td><td>最小化存储、脱敏日志、权限隔离</td></tr>
+          <tr><td>商业化节奏</td><td>用户单次使用后流失</td><td>从工具升级到成长服务，提高长期价值</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:12px 0 8px;color:var(--brand);font-size:18px;">结语</h3>
+      <p class="muted" style="margin:0;">
+        JobWinner 的长期方向，不是“替用户写简历”，而是“帮助用户持续构建职业竞争力并被市场识别”。
+        这使它具备从求职入口走向数字文娱赛道“成长内容化产品”的潜力。
+      </p>
+
+      <div class="ending">
+        本文档为比赛申报专业版，可直接打印或导出 PDF 提交。
+        如需评审路演版（10分钟演讲稿 + 12页投影），可在此版本基础上二次生成。
+      </div>
+
+      <p class="mini" style="margin-top:12px;">
+        附：负责人教育与经历简要信息已按要求最小化披露，仅用于申报完整性，不构成主体叙事。
+      </p>
+      <div class="page-no">7</div>
+    </section>
+  </main>
+</body>
+</html>
